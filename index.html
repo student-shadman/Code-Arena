@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeArena Pro — Technical Interview & Coding Ecosystem</title>
+<meta name="description" content="The complete platform for coding interviews, assessments, contests, and developer career growth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="code.css">
+</head>
+<body>Z
+
+<!-- ============================================================
+  SPLASH / BOOT SCREEN
+============================================================ -->
+<div id="splashScreen" class="splash-screen">
+  <div class="splash-inner">
+    <div class="splash-logo">
+      <div class="splash-logo-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="10" fill="#4F46E5"/>
+          <path d="M10 13l5 5-5 5M17 23h9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="splash-logo-text">CodeArena<strong>Pro</strong></span>
+    </div>
+    <div class="splash-progress-track"><div class="splash-progress-fill" id="splashFill"></div></div>
+    <div class="splash-status" id="splashStatus">Initializing platform…</div>
+  </div>
+</div>
+
+<!-- ============================================================
+  AUTH SCREENS (Login / Register / Onboarding)
+============================================================ -->
+<div id="authWrap" class="auth-wrap" hidden>
+
+  <!-- Login -->
+  <div id="authLogin" class="auth-card" hidden>
+    <div class="auth-brand">
+      <div class="brand-icon-sm">
+        <svg width="22" height="22" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#4F46E5"/><path d="M10 13l5 5-5 5M17 23h9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>CodeArena<strong>Pro</strong></span>
+    </div>
+    <h1 class="auth-title">Welcome back</h1>
+    <p class="auth-sub">Sign in to continue your journey</p>
+    <form id="loginForm" class="auth-form" novalidate>
+      <div class="auth-field">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email">
+        <span class="field-err" id="loginEmailErr"></span>
+      </div>
+      <div class="auth-field">
+        <label for="loginPassword">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+          <button type="button" class="input-eye" id="loginEye" tabindex="-1" aria-label="Show password">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+        </div>
+        <span class="field-err" id="loginPassErr"></span>
+      </div>
+      <div class="auth-row">
+        <label class="check-label"><input type="checkbox" id="rememberMe"> Remember me</label>
+        <button type="button" class="link-btn" id="goForgot">Forgot password?</button>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">Sign in</button>
+      <div class="auth-divider"><span>or</span></div>
+      <button type="button" class="btn btn--ghost btn--full" id="demoLoginBtn">Continue as demo candidate</button>
+    </form>
+    <p class="auth-switch">Don't have an account? <button type="button" class="link-btn" id="goRegister">Create one</button></p>
+  </div>
+
+  <!-- Register -->
+  <div id="authRegister" class="auth-card" hidden>
+    <div class="auth-brand"><div class="brand-icon-sm"><svg width="22" height="22" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#4F46E5"/><path d="M10 13l5 5-5 5M17 23h9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>CodeArena<strong>Pro</strong></span></div>
+    <h1 class="auth-title">Create your account</h1>
+    <p class="auth-sub">Start your technical interview journey</p>
+    <form id="registerForm" class="auth-form" novalidate>
+      <div class="auth-field">
+        <label for="regName">Full Name</label>
+        <input type="text" id="regName" placeholder="Aanya Sharma" autocomplete="name">
+        <span class="field-err" id="regNameErr"></span>
+      </div>
+      <div class="auth-field">
+        <label for="regEmail">Email</label>
+        <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email">
+        <span class="field-err" id="regEmailErr"></span>
+      </div>
+      <div class="auth-field">
+        <label for="regPassword">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="regPassword" placeholder="Min. 8 characters">
+          <button type="button" class="input-eye" id="regEye" tabindex="-1" aria-label="Show password">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+        </div>
+        <div class="password-strength" id="passStrength"><div class="ps-bars"><span></span><span></span><span></span><span></span></div><span class="ps-label" id="psLabel"></span></div>
+        <span class="field-err" id="regPassErr"></span>
+      </div>
+      <div class="auth-field">
+        <label>Select your role</label>
+        <div class="role-grid" id="roleGrid">
+          <button type="button" class="role-card is-selected" data-role="candidate">
+            <span class="role-icon">💻</span><span class="role-name">Candidate</span><span class="role-desc">Solve problems & prepare</span>
+          </button>
+          <button type="button" class="role-card" data-role="interviewer">
+            <span class="role-icon">🎯</span><span class="role-name">Interviewer</span><span class="role-desc">Conduct interviews</span>
+          </button>
+          <button type="button" class="role-card" data-role="recruiter">
+            <span class="role-icon">🏢</span><span class="role-name">Recruiter</span><span class="role-desc">Source & hire talent</span>
+          </button>
+          <button type="button" class="role-card" data-role="mentor">
+            <span class="role-icon">🧑‍🏫</span><span class="role-name">Mentor</span><span class="role-desc">Guide & teach others</span>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">Create account</button>
+    </form>
+    <p class="auth-switch">Already have an account? <button type="button" class="link-btn" id="goLogin">Sign in</button></p>
+  </div>
+
+  <!-- Forgot Password -->
+  <div id="authForgot" class="auth-card" hidden>
+    <div class="auth-brand"><div class="brand-icon-sm"><svg width="22" height="22" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#4F46E5"/><path d="M10 13l5 5-5 5M17 23h9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>CodeArena<strong>Pro</strong></span></div>
+    <h1 class="auth-title">Reset password</h1>
+    <p class="auth-sub">Enter your email and we'll send a reset link</p>
+    <form id="forgotForm" class="auth-form" novalidate>
+      <div class="auth-field">
+        <label for="forgotEmail">Email</label>
+        <input type="email" id="forgotEmail" placeholder="you@example.com">
+        <span class="field-err" id="forgotEmailErr"></span>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">Send reset link</button>
+    </form>
+    <p class="auth-switch"><button type="button" class="link-btn" id="backToLogin">← Back to sign in</button></p>
+  </div>
+
+</div>
+
+<!-- ============================================================
+  ONBOARDING WIZARD
+============================================================ -->
+<div id="onboardingWrap" class="onboarding-wrap" hidden>
+  <div class="onboarding-card">
+    <div class="onboard-progress-bar"><div class="onboard-progress-fill" id="onboardFill"></div></div>
+    <div class="onboard-step-counter" id="onboardStepCounter">Step 1 of 5</div>
+
+    <!-- Step 1: Experience -->
+    <div class="onboard-step" id="onboard1">
+      <div class="onboard-emoji">🚀</div>
+      <h2 class="onboard-title">What's your experience level?</h2>
+      <p class="onboard-sub">We'll personalise your problem recommendations and roadmap.</p>
+      <div class="onboard-options" id="expOptions">
+        <button class="onboard-option" data-val="beginner">
+          <span class="oo-icon">🌱</span><span class="oo-label">Beginner</span><span class="oo-desc">Less than 6 months coding</span>
+        </button>
+        <button class="onboard-option" data-val="intermediate">
+          <span class="oo-icon">⚡</span><span class="oo-label">Intermediate</span><span class="oo-desc">1–3 years of experience</span>
+        </button>
+        <button class="onboard-option" data-val="advanced">
+          <span class="oo-icon">🔥</span><span class="oo-label">Advanced</span><span class="oo-desc">3+ years, competitive programming</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2: Primary Language -->
+    <div class="onboard-step" id="onboard2" hidden>
+      <div class="onboard-emoji">💻</div>
+      <h2 class="onboard-title">Primary language?</h2>
+      <p class="onboard-sub">Used for code editor defaults. You can always switch.</p>
+      <div class="onboard-lang-grid" id="langGrid">
+        <button class="onboard-lang" data-val="javascript">JS</button>
+        <button class="onboard-lang" data-val="python">Python</button>
+        <button class="onboard-lang" data-val="java">Java</button>
+        <button class="onboard-lang" data-val="cpp">C++</button>
+        <button class="onboard-lang" data-val="c">C</button>
+        <button class="onboard-lang" data-val="csharp">C#</button>
+        <button class="onboard-lang" data-val="go">Go</button>
+        <button class="onboard-lang" data-val="rust">Rust</button>
+        <button class="onboard-lang" data-val="typescript">TypeScript</button>
+        <button class="onboard-lang" data-val="kotlin">Kotlin</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Career Goal -->
+    <div class="onboard-step" id="onboard3" hidden>
+      <div class="onboard-emoji">🎯</div>
+      <h2 class="onboard-title">What's your primary goal?</h2>
+      <p class="onboard-sub">This shapes your personalised dashboard and roadmap.</p>
+      <div class="onboard-options" id="goalOptions">
+        <button class="onboard-option" data-val="placement">
+          <span class="oo-icon">🏆</span><span class="oo-label">Campus Placement</span><span class="oo-desc">Crack on-campus interviews</span>
+        </button>
+        <button class="onboard-option" data-val="faang">
+          <span class="oo-icon">🌐</span><span class="oo-label">FAANG / Big Tech</span><span class="oo-desc">Google, Amazon, Meta, Apple…</span>
+        </button>
+        <button class="onboard-option" data-val="startup">
+          <span class="oo-icon">⚡</span><span class="oo-label">Startup / Product</span><span class="oo-desc">Fast-moving product companies</span>
+        </button>
+        <button class="onboard-option" data-val="competitive">
+          <span class="oo-icon">🥇</span><span class="oo-label">Competitive Programming</span><span class="oo-desc">Codeforces, ICPC, IOI</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 4: Target Companies -->
+    <div class="onboard-step" id="onboard4" hidden>
+      <div class="onboard-emoji">🏢</div>
+      <h2 class="onboard-title">Target companies?</h2>
+      <p class="onboard-sub">Select up to 5. We'll surface their frequently-asked problems.</p>
+      <div class="company-chips" id="companyChips">
+        <button class="company-chip" data-val="google">Google</button>
+        <button class="company-chip" data-val="amazon">Amazon</button>
+        <button class="company-chip" data-val="microsoft">Microsoft</button>
+        <button class="company-chip" data-val="meta">Meta</button>
+        <button class="company-chip" data-val="apple">Apple</button>
+        <button class="company-chip" data-val="netflix">Netflix</button>
+        <button class="company-chip" data-val="flipkart">Flipkart</button>
+        <button class="company-chip" data-val="infosys">Infosys</button>
+        <button class="company-chip" data-val="tcs">TCS</button>
+        <button class="company-chip" data-val="wipro">Wipro</button>
+        <button class="company-chip" data-val="adobe">Adobe</button>
+        <button class="company-chip" data-val="uber">Uber</button>
+      </div>
+    </div>
+
+    <!-- Step 5: Domains -->
+    <div class="onboard-step" id="onboard5" hidden>
+      <div class="onboard-emoji">🧩</div>
+      <h2 class="onboard-title">Preferred domains?</h2>
+      <p class="onboard-sub">Pick the areas you want to focus on first.</p>
+      <div class="company-chips" id="domainChips">
+        <button class="company-chip" data-val="dsa">DSA</button>
+        <button class="company-chip" data-val="frontend">Frontend</button>
+        <button class="company-chip" data-val="backend">Backend</button>
+        <button class="company-chip" data-val="systemdesign">System Design</button>
+        <button class="company-chip" data-val="dbms">DBMS</button>
+        <button class="company-chip" data-val="os">OS</button>
+        <button class="company-chip" data-val="cn">Computer Networks</button>
+        <button class="company-chip" data-val="ml">ML / AI</button>
+      </div>
+    </div>
+
+    <div class="onboard-actions">
+      <button class="btn btn--ghost" id="onboardBack">Back</button>
+      <button class="btn btn--primary" id="onboardNext">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+  MAIN APP
+============================================================ -->
+<div id="appWrap" class="app-wrap" hidden>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <div class="sidebar-header">
+      <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Go to dashboard">
+        <div class="brand-icon">
+          <svg width="26" height="26" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#4F46E5"/><path d="M10 13l5 5-5 5M17 23h9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="brand-text">CodeArena<strong>Pro</strong></span>
+      </div>
+      <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Collapse sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <!-- User mini-profile -->
+    <div class="sidebar-user" id="sidebarUser" role="button" tabindex="0" data-nav="profile">
+      <div class="user-avatar" id="sidebarAvatar">A</div>
+      <div class="user-info" id="sidebarUserInfo">
+        <div class="user-name" id="sidebarName">Loading…</div>
+        <div class="user-meta" id="sidebarMeta">Candidate</div>
+      </div>
+      <div class="user-xp-badge" id="sidebarXpBadge" title="Your level">Lv.1</div>
+    </div>
+
+    <!-- Daily goal bar -->
+    <div class="daily-goal-bar" id="dailyGoalBar">
+      <div class="dgb-label">
+        <span>Daily goal</span>
+        <span class="dgb-count" id="dgbCount">0/3 problems</span>
+      </div>
+      <div class="dgb-track"><div class="dgb-fill" id="dgbFill" style="width:0%"></div></div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <button class="nav-item active" data-nav="dashboard">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span class="nav-label">Dashboard</span>
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Practice</div>
+        <button class="nav-item" data-nav="problems">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><path d="M5 6h10M5 10h10M5 14h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="nav-label">Problems</span>
+          <span class="nav-badge" id="navProblemsBadge">0</span>
+        </button>
+        <button class="nav-item" data-nav="editor">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><path d="M6 7l-3 3 3 3M14 7l3 3-3 3M11 5l-2 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="nav-label">Code Editor</span>
+        </button>
+        <button class="nav-item" data-nav="interviews">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4l2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="nav-label">Interview Center</span>
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Compete</div>
+        <button class="nav-item" data-nav="contests">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.4 5 5.6.8-4 4 1 5.6L10 15l-5 2.4 1-5.6-4-4 5.6-.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="nav-label">Contests</span>
+          <span class="nav-badge nav-badge--live" id="liveContestBadge" hidden>LIVE</span>
+        </button>
+        <button class="nav-item" data-nav="leaderboard">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><path d="M4 14v-4M8 14V8M12 14V6M16 14V4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="nav-label">Leaderboard</span>
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Learn</div>
+        <button class="nav-item" data-nav="learning">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><path d="M2 5l8-3 8 3v6c0 4-4 6-8 7C6 17 2 15 2 11V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="nav-label">Learning Hub</span>
+        </button>
+        <button class="nav-item" data-nav="notes">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><rect x="3" y="2" width="14" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 7h6M7 11h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="nav-label">My Notes</span>
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Career</div>
+        <button class="nav-item" data-nav="jobs">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><rect x="2" y="6" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 6V4a1 1 0 011-1h4a1 1 0 011 1v2" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span class="nav-label">Job Board</span>
+        </button>
+        <button class="nav-item" data-nav="resume">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><rect x="3" y="2" width="14" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 7h6M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="nav-label">Resume Analyzer</span>
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Account</div>
+        <button class="nav-item" data-nav="analytics">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><path d="M3 14l4-5 4 3 4-6 3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="nav-label">Analytics</span>
+        </button>
+        <button class="nav-item" data-nav="profile">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M2 18c0-4 3.6-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="nav-label">Profile</span>
+        </button>
+        <button class="nav-item" data-nav="settings">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="nav-label">Settings</span>
+        </button>
+      </div>
+    </nav>
+
+    <button class="sidebar-logout-btn" id="logoutBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Sign out</span>
+    </button>
+  </aside>
+
+  <!-- Sidebar mobile backdrop -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-wrap" id="mainWrap">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="topbar-hamburger" id="hamburgerBtn" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <!-- Global Search -->
+      <div class="topbar-search" id="topbarSearch">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="text" id="globalSearchInput" placeholder="Search problems, contests, topics… (Ctrl+K)" autocomplete="off">
+        <kbd class="search-kbd">Ctrl+K</kbd>
+      </div>
+
+      <!-- Arena Status Ticker (signature element) -->
+      <div class="arena-ticker" id="arenaTicker">
+        <div class="ticker-item">
+          <span class="ticker-dot ticker-dot--live"></span>
+          <span class="ticker-val" id="tickerOnline">0</span>
+          <span class="ticker-lbl">online</span>
+        </div>
+        <div class="ticker-sep"></div>
+        <div class="ticker-item">
+          <span class="ticker-val" id="tickerSolved">0</span>
+          <span class="ticker-lbl">solved today</span>
+        </div>
+        <div class="ticker-sep"></div>
+        <div class="ticker-item ticker-item--contest" id="tickerContestWrap" hidden>
+          <span class="ticker-dot ticker-dot--contest"></span>
+          <span class="ticker-val" id="tickerContestName">—</span>
+          <span class="ticker-val ticker-contest-time" id="tickerContestTime">—</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <!-- Streak badge -->
+        <div class="streak-badge" id="streakBadge" title="Current streak">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span id="streakCount">0</span>
+        </div>
+        <!-- XP -->
+        <div class="xp-pill" id="xpPill" title="Total XP"><span id="xpCount">0</span> XP</div>
+        <!-- Notifications -->
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 01-3.46 0" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="notif-dot" id="notifDot" hidden></span>
+        </button>
+        <!-- Theme toggle -->
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" style="display:none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <!-- Avatar -->
+        <button class="topbar-avatar" id="topbarAvatar" data-nav="profile" aria-label="Profile">A</button>
+      </div>
+    </header>
+
+    <!-- ============================================================
+      COMMAND PALETTE
+    ============================================================ -->
+    <div class="cmd-palette-overlay" id="cmdOverlay">
+      <div class="cmd-palette" id="cmdPalette">
+        <div class="cmd-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="cmd-search-icon"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="text" id="cmdInput" placeholder="Search pages, problems, actions…" autocomplete="off">
+          <kbd class="cmd-esc">Esc</kbd>
+        </div>
+        <div class="cmd-results" id="cmdResults"></div>
+        <div class="cmd-footer">
+          <span><kbd>↑↓</kbd> navigate</span>
+          <span><kbd>↵</kbd> select</span>
+          <span><kbd>Esc</kbd> close</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+      NOTIFICATION DRAWER
+    ============================================================ -->
+    <div class="notif-drawer" id="notifDrawer">
+      <div class="notif-drawer-header">
+        <h3>Notifications</h3>
+        <button class="link-btn" id="clearNotifs">Clear all</button>
+      </div>
+      <div class="notif-list" id="notifList"></div>
+    </div>
+
+    <!-- ============================================================
+      VIEW CONTAINER
+    ============================================================ -->
+    <main class="view-wrap" id="viewWrap">
+
+      <!-- ======================================================
+        DASHBOARD VIEW
+      ====================================================== -->
+      <section class="view" id="view-dashboard" data-view="dashboard">
+        <div class="view-inner">
+          <div class="dash-hero">
+            <div class="dash-hero-text">
+              <h1 class="dash-greeting" id="dashGreeting">Good morning</h1>
+              <p class="dash-sub" id="dashSub">Here's your arena overview for today.</p>
+            </div>
+            <div class="dash-hero-actions">
+              <button class="btn btn--primary" data-nav="problems" id="dashSolveBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Solve a problem
+              </button>
+              <button class="btn btn--outline" data-nav="interviews">Practice interview</button>
+            </div>
+          </div>
+
+          <!-- Stats row -->
+          <div class="stats-row" id="statsRow">
+            <div class="stat-card stat-card--indigo">
+              <div class="stat-card-icon">🔥</div>
+              <div class="stat-card-body">
+                <div class="stat-card-val" id="scStreak">0</div>
+                <div class="stat-card-lbl">Day streak</div>
+              </div>
+            </div>
+            <div class="stat-card stat-card--emerald">
+              <div class="stat-card-icon">✅</div>
+              <div class="stat-card-body">
+                <div class="stat-card-val" id="scSolved">0</div>
+                <div class="stat-card-lbl">Problems solved</div>
+              </div>
+            </div>
+            <div class="stat-card stat-card--amber">
+              <div class="stat-card-icon">⭐</div>
+              <div class="stat-card-body">
+                <div class="stat-card-val" id="scXP">0</div>
+                <div class="stat-card-lbl">Total XP</div>
+              </div>
+            </div>
+            <div class="stat-card stat-card--violet">
+              <div class="stat-card-icon">🏆</div>
+              <div class="stat-card-body">
+                <div class="stat-card-val" id="scRank">#—</div>
+                <div class="stat-card-lbl">Global rank</div>
+              </div>
+            </div>
+            <div class="stat-card stat-card--rose">
+              <div class="stat-card-icon">📊</div>
+              <div class="stat-card-body">
+                <div class="stat-card-val" id="scAccept">—%</div>
+                <div class="stat-card-lbl">Acceptance rate</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main grid -->
+          <div class="dash-grid">
+            <!-- Problem progress panel -->
+            <div class="dash-panel dash-panel--wide">
+              <div class="panel-header">
+                <h2 class="panel-title">Problem Progress</h2>
+                <button class="btn btn--sm btn--outline" data-nav="problems">View all</button>
+              </div>
+              <div class="problem-progress-grid" id="problemProgressGrid">
+                <div class="pp-item pp-item--easy">
+                  <div class="pp-ring-wrap">
+                    <svg class="pp-ring" viewBox="0 0 80 80">
+                      <circle class="pp-track" cx="40" cy="40" r="32"/>
+                      <circle class="pp-fill pp-fill--easy" id="ringEasy" cx="40" cy="40" r="32" stroke-dasharray="201" stroke-dashoffset="201"/>
+                    </svg>
+                    <div class="pp-ring-text"><span id="ppEasySolved">0</span></div>
+                  </div>
+                  <div class="pp-label">Easy</div>
+                  <div class="pp-total" id="ppEasyTotal">0/0</div>
+                </div>
+                <div class="pp-item pp-item--medium">
+                  <div class="pp-ring-wrap">
+                    <svg class="pp-ring" viewBox="0 0 80 80">
+                      <circle class="pp-track" cx="40" cy="40" r="32"/>
+                      <circle class="pp-fill pp-fill--medium" id="ringMed" cx="40" cy="40" r="32" stroke-dasharray="201" stroke-dashoffset="201"/>
+                    </svg>
+                    <div class="pp-ring-text"><span id="ppMedSolved">0</span></div>
+                  </div>
+                  <div class="pp-label">Medium</div>
+                  <div class="pp-total" id="ppMedTotal">0/0</div>
+                </div>
+                <div class="pp-item pp-item--hard">
+                  <div class="pp-ring-wrap">
+                    <svg class="pp-ring" viewBox="0 0 80 80">
+                      <circle class="pp-track" cx="40" cy="40" r="32"/>
+                      <circle class="pp-fill pp-fill--hard" id="ringHard" cx="40" cy="40" r="32" stroke-dasharray="201" stroke-dashoffset="201"/>
+                    </svg>
+                    <div class="pp-ring-text"><span id="ppHardSolved">0</span></div>
+                  </div>
+                  <div class="pp-label">Hard</div>
+                  <div class="pp-total" id="ppHardTotal">0/0</div>
+                </div>
+              </div>
+              <!-- Skill breakdown bars -->
+              <div class="skill-bars" id="skillBars"></div>
+            </div>
+
+            <!-- Recommended problems -->
+            <div class="dash-panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Recommended for You</h2>
+                <span class="panel-badge" id="recoBadge">AI-picked</span>
+              </div>
+              <div class="reco-list" id="recoList"></div>
+            </div>
+
+            <!-- Readiness scores -->
+            <div class="dash-panel">
+              <div class="panel-header"><h2 class="panel-title">Readiness Scores</h2></div>
+              <div class="readiness-list" id="readinessList">
+                <div class="readiness-item">
+                  <div class="readiness-label">Placement Readiness</div>
+                  <div class="readiness-bar-wrap">
+                    <div class="readiness-bar-track"><div class="readiness-bar-fill readiness-bar-fill--indigo" id="rdPlacement" style="width:0%"></div></div>
+                    <span class="readiness-pct" id="rdPlacementPct">0%</span>
+                  </div>
+                </div>
+                <div class="readiness-item">
+                  <div class="readiness-label">Interview Readiness</div>
+                  <div class="readiness-bar-wrap">
+                    <div class="readiness-bar-track"><div class="readiness-bar-fill readiness-bar-fill--emerald" id="rdInterview" style="width:0%"></div></div>
+                    <span class="readiness-pct" id="rdInterviewPct">0%</span>
+                  </div>
+                </div>
+                <div class="readiness-item">
+                  <div class="readiness-label">Coding Consistency</div>
+                  <div class="readiness-bar-wrap">
+                    <div class="readiness-bar-track"><div class="readiness-bar-fill readiness-bar-fill--amber" id="rdConsistency" style="width:0%"></div></div>
+                    <span class="readiness-pct" id="rdConsistencyPct">0%</span>
+                  </div>
+                </div>
+                <div class="readiness-item">
+                  <div class="readiness-label">DSA Mastery</div>
+                  <div class="readiness-bar-wrap">
+                    <div class="readiness-bar-track"><div class="readiness-bar-fill readiness-bar-fill--violet" id="rdDsa" style="width:0%"></div></div>
+                    <span class="readiness-pct" id="rdDsaPct">0%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upcoming contests -->
+            <div class="dash-panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Upcoming Contests</h2>
+                <button class="btn btn--sm btn--outline" data-nav="contests">All contests</button>
+              </div>
+              <div class="upcoming-contests" id="upcomingContests"></div>
+            </div>
+
+            <!-- Activity heatmap (last 30 days) -->
+            <div class="dash-panel dash-panel--wide">
+              <div class="panel-header"><h2 class="panel-title">Activity (last 30 days)</h2></div>
+              <div class="heatmap-grid" id="heatmapGrid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+        PROBLEMS VIEW
+      ====================================================== -->
+      <section class="view" id="view-problems" data-view="problems">
+        <div class="view-inner">
+          <div class="problems-header">
+            <h1 class="view-title">Problems</h1>
+            <div class="problems-controls">
+              <div class="search-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input type="text" id="problemSearch" placeholder="Search by title or tag…">
+              </div>
+              <select class="filter-select" id="difficultyFilter">
+                <option value="">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+                <option value="Expert">Expert</option>
+              </select>
+              <select class="filter-select" id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="Arrays">Arrays</option>
+                <option value="Strings">Strings</option>
+                <option value="Linked List">Linked List</option>
+                <option value="Stack">Stack</option>
+                <option value="Queue">Queue</option>
+                <option value="Trees">Trees</option>
+                <option value="BST">BST</option>
+                <option value="Heap">Heap</option>
+                <option value="Graph">Graph</option>
+                <option value="Greedy">Greedy</option>
+                <option value="DP">Dynamic Programming</option>
+                <option value="Backtracking">Backtracking</option>
+                <option value="Recursion">Recursion</option>
+                <option value="Bit Manipulation">Bit Manipulation</option>
+                <option value="Math">Math</option>
+                <option value="System Design">System Design</option>
+              </select>
+              <select class="filter-select" id="statusFilter">
+                <option value="">All Status</option>
+                <option value="solved">Solved</option>
+                <option value="attempted">Attempted</option>
+                <option value="unsolved">Unsolved</option>
+                <option value="bookmarked">Bookmarked</option>
+              </select>
+            </div>
+          </div>
+          <div class="problems-stats-bar" id="problemsStatsBar"></div>
+          <div class="problems-table-wrap">
+            <table class="problems-table" id="problemsTable">
+              <thead>
+                <tr>
+                  <th class="col-status"></th>
+                  <th class="col-num">#</th>
+                  <th class="col-title">Title</th>
+                  <th class="col-diff">Difficulty</th>
+                  <th class="col-cat">Category</th>
+                  <th class="col-acc">Acceptance</th>
+                  <th class="col-actions"></th>
+                </tr>
+              </thead>
+              <tbody id="problemsTableBody"></tbody>
+            </table>
+            <div class="table-pagination" id="tablePagination"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+        CODE EDITOR VIEW
+      ====================================================== -->
+      <section class="view view--editor" id="view-editor" data-view="editor">
+        <div class="editor-shell" id="editorShell">
+          <!-- Left: Problem Description -->
+          <div class="editor-left" id="editorLeft">
+            <div class="editor-left-tabs">
+              <button class="elt-tab active" data-etab="description">Description</button>
+              <button class="elt-tab" data-etab="editorial">Editorial</button>
+              <button class="elt-tab" data-etab="submissions">Submissions</button>
+              <button class="elt-tab" data-etab="discussion">Discussion</button>
+            </div>
+            <div class="editor-left-content" id="editorLeftContent">
+              <div id="etab-description" class="etab active">
+                <div class="problem-meta-bar" id="problemMetaBar">
+                  <span class="pm-num" id="pmNum">#1</span>
+                  <span class="pm-title" id="pmTitle">Two Sum</span>
+                  <span class="diff-badge diff-badge--easy" id="pmDiff">Easy</span>
+                </div>
+                <div class="problem-tags" id="problemTags"></div>
+                <div class="problem-body" id="problemBody"></div>
+              </div>
+              <div id="etab-editorial" class="etab">
+                <div class="editorial-content" id="editorialContent"></div>
+              </div>
+              <div id="etab-submissions" class="etab">
+                <div class="submissions-list" id="submissionsList"></div>
+              </div>
+              <div id="etab-discussion" class="etab">
+                <div class="discussion-area" id="discussionArea"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Drag handle -->
+          <div class="editor-divider" id="editorDivider"></div>
+
+          <!-- Right: Code editor -->
+          <div class="editor-right" id="editorRight">
+            <div class="editor-toolbar">
+              <div class="editor-toolbar-left">
+                <select class="lang-select" id="langSelect">
+                  <option value="javascript">JavaScript</option>
+                  <option value="python">Python</option>
+                  <option value="java">Java</option>
+                  <option value="cpp">C++</option>
+                  <option value="c">C</option>
+                  <option value="csharp">C#</option>
+                  <option value="go">Go</option>
+                  <option value="rust">Rust</option>
+                  <option value="typescript">TypeScript</option>
+                  <option value="kotlin">Kotlin</option>
+                  <option value="swift">Swift</option>
+                  <option value="php">PHP</option>
+                </select>
+                <button class="icon-btn icon-btn--sm" id="editorFullscreen" title="Full screen">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M16 21h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="icon-btn icon-btn--sm" id="editorReset" title="Reset code">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 12a9 9 0 109-9H3M3 3v4h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="icon-btn icon-btn--sm" id="editorCopy" title="Copy code">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke="currentColor" stroke-width="2"/></svg>
+                </button>
+              </div>
+              <div class="editor-toolbar-right">
+                <button class="btn btn--outline btn--sm" id="runCodeBtn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
+                  Run
+                </button>
+                <button class="btn btn--primary btn--sm" id="submitCodeBtn">Submit</button>
+              </div>
+            </div>
+
+            <!-- Code editor area -->
+            <div class="code-editor-wrap" id="codeEditorWrap">
+              <div class="code-gutter" id="codeGutter"></div>
+              <div class="code-area-wrap">
+                <textarea id="codeEditor" class="code-editor" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+                <pre class="code-highlight" id="codeHighlight" aria-hidden="true"></pre>
+              </div>
+            </div>
+
+            <!-- Console / Test -->
+            <div class="console-panel" id="consolePanel">
+              <div class="console-tabs">
+                <button class="console-tab active" data-ctab="testcase">Test Cases</button>
+                <button class="console-tab" data-ctab="output">Output</button>
+              </div>
+              <div id="ctab-testcase" class="ctab active">
+                <div class="test-cases" id="testCasesPanel"></div>
+              </div>
+              <div id="ctab-output" class="ctab">
+                <div class="output-console" id="outputConsole">
+                  <div class="output-empty">Run your code to see output here.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+        INTERVIEW CENTER VIEW
+      ====================================================== -->
+      <section class="view" id="view-interviews" data-view="interviews">
+        <div class="view-inner">
+          <h1 class="view-title">Interview Center</h1>
+          <p class="view-sub">Practise real interview scenarios. Timer, answer workspace, self-evaluation.</p>
+
+          <div class="interview-layout" id="interviewLayout">
+            <!-- Left: Category & Question picker -->
+            <div class="iv-sidebar">
+              <div class="iv-category-list" id="ivCategoryList"></div>
+            </div>
+
+            <!-- Right: Active question -->
+            <div class="iv-main">
+              <div class="iv-empty" id="ivEmpty">
+                <div class="iv-empty-icon">🎯</div>
+                <p>Select a category to start.</p>
+                <button class="btn btn--primary" id="ivRandomBtn">Random Question</button>
+              </div>
+              <div id="ivActive" hidden>
+                <div class="iv-question-header">
+                  <div class="iv-question-meta">
+                    <span class="iv-cat-badge" id="ivQCat">DSA</span>
+                    <span class="diff-badge" id="ivQDiff">Medium</span>
+                  </div>
+                  <div class="iv-controls">
+                    <div class="iv-timer" id="ivTimer">00:00</div>
+                    <button class="btn btn--sm btn--outline" id="ivTimerBtn">Start timer</button>
+                    <button class="btn btn--sm btn--outline" id="ivNextBtn">Next →</button>
+                  </div>
+                </div>
+                <h2 class="iv-question-title" id="ivQTitle"></h2>
+                <div class="iv-question-body" id="ivQBody"></div>
+                <div class="iv-workspace">
+                  <label class="iv-workspace-label">Your answer</label>
+                  <textarea class="iv-answer" id="ivAnswer" placeholder="Type your answer, approach, or pseudocode here…" rows="8"></textarea>
+                </div>
+                <div class="iv-evaluation">
+                  <div class="iv-eval-label">Self-evaluation</div>
+                  <div class="iv-rating" id="ivRating">
+                    <button class="iv-rate-btn" data-score="1">1</button>
+                    <button class="iv-rate-btn" data-score="2">2</button>
+                    <button class="iv-rate-btn" data-score="3">3</button>
+                    <button class="iv-rate-btn" data-score="4">4</button>
+                    <button class="iv-rate-btn" data-score="5">5</button>
+                  </div>
+                  <span class="iv-rate-hint" id="ivRateHint">Rate your answer (1 = poor, 5 = excellent)</span>
+                </div>
+                <div class="iv-actions">
+                  <button class="btn btn--outline" id="ivHintBtn">Show hint</button>
+                  <button class="btn btn--primary" id="ivSaveBtn">Save &amp; continue</button>
+                </div>
+                <div class="iv-hint-box" id="ivHintBox" hidden></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interview History -->
+          <div class="iv-history-section" id="ivHistorySection">
+            <div class="panel-header"><h2 class="panel-title">Interview History</h2></div>
+            <div class="iv-history-list" id="ivHistoryList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+        CONTESTS VIEW
+      ====================================================== -->
+      <section class="view" id="view-contests" data-view="contests">
+        <div class="view-inner">
+          <h1 class="view-title">Contest Arena</h1>
+          <div class="contest-tabs" id="contestTabs">
+            <button class="contest-tab active" data-ctab="upcoming">Upcoming</button>
+            <button class="contest-tab" data-ctab="live">Live</button>
+            <button class="contest-tab" data-ctab="past">Past Contests</button>
+            <button class="contest-tab" data-ctab="virtual">Virtual</button>
+          </div>
+          <div id="ctab-content-upcoming" class="contest-tab-content active">
+            <div class="contests-grid" id="upcomingContestsGrid"></div>
+          </div>
+          <div id="ctab-content-live" class="contest-tab-content">
+            <div class="contests-grid" id="liveContestsGrid"></div>
+          </div>
+          <div id="ctab-content-past" class="contest-tab-content">
+            <div class="contests-grid" id="pastContestsGrid"></div>
+          </div>
+          <div id="ctab-content-virtual" class="contest-tab-content">
+            <div class="virtual-practice" id="virtualPractice">
+              <div class="vp-info">
+                <h2>Virtual Participation</h2>
+                <p>Re-run any past contest at your own pace to benchmark yourself.</p>
+              </div>
+              <div class="contests-grid" id="virtualContestsGrid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+        LEADERBOARD VIEW
+      ====================================================== -->
+      <section class="view" id="view-leaderboard" data-view="leaderboard">
+        <div class="view-inner">
+          <h1 class="view-title">Leaderboard</h1>
+          <div class="lb-filters">
+            <button class="lb-filter active" data-lbfilter="global">Global</button>
+            <button class="lb-filter" data-lbfilter="weekly">This Week</button>
+            <button class="lb-filter" data-lbfilter="monthly">This Month</button>
+          </div>
+          <div class="lb-podium" id="lbPodium"></div>
+          <div class="lb-table-wrap">
+            <table class="lb-table">
+              <thead><tr><th>Rank</th><th>Candidate</th><th>Solved</th><th>XP</th><th>Streak</th><th>Badges</th></tr></thead>
+              <tbody id="lbTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+        LEARNING HUB VIEW
+      ====================================================== -->
+      <section class="view" id="view-learning" data-view="learning">
+        <div class="view-inner">
+          <h1 class="view-title">Learning Hub</h1>
+          <p class="view-sub">Structured roadmaps, learning paths, and topic progress.</p>
+          <div class="learning-grid" id="learningGrid"></div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+        NOTES VIEW
+      ====================================================== -->
+      <section class="view" id="view-notes" data-view="notes">
+        <div class="view-inner">
+          <div class="notes-header">
+            <h1 class="view-title">My Notes</h1>
+            <button class="btn btn--primary" id="newNoteBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              New Note
+            </button>
+          </div>
+          <div class="notes-layout" id="notesLayout">
+            <div class="notes-list-panel" id="notesListPanel"></div>
+            <div class="note-editor-panel" id="noteEditorPanel">
+              <div class="note-editor-empty" id="noteEditorEmpty">
+                <div class="nee-icon">📝</div>
+                <p>Select a note to edit or create a new one.</p>
+              </div>
+              <div id="noteEditor" hidden>
+                <div class="note-editor-toolbar">
+                  <input type="text" class="note-title-input" id="noteTitleInput" placeholder="Note title…">
+                  <div class="note-editor-actions">
+                    <select class="filter-select filter-select--sm" id="noteCategorySelect">
+                      <option value="DSA">DSA</option>
+                      <option value="Frontend">Frontend</option>
+                      <option value="Backend">Backend</option>
+                      <option value="System Design">System Design</option>
+                      <option value="General">General</option>
+                    </select>
+                    <button class="icon-btn icon-btn--sm" id="notePinBtn" title="Pin note">📌</button>
+                    <button class="btn btn--sm btn--outline" id="saveNoteBtn">Save</button>
+                    <button class="icon-btn icon-btn--sm icon-btn--danger" id="deleteNoteBtn" title="Delete note">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><polyline points="3,6 5,6 21,6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="note-format-bar">
+                  <button class="fmt-btn" data-fmt="bold" title="Bold"><strong>B</strong></button>
+                  <button class="fmt-btn" data-fmt="italic" title="Italic"><em>I</em></button>
+                  <button class="fmt-btn" data-fmt="code" title="Code"><code>&lt;/&gt;</code></button>
+                  <button class="fmt-btn" data-fmt="h2" title="Heading">H2</button>
+                  <button class="fmt-btn" data-fmt="bullet" title="Bullet list">• List</button>
+                  <span class="note-wc" id="noteWc">0 words</span>
+                </div>
+                <textarea id="noteBody" class="note-body" placeholder="Start writing… supports **bold**, *italic*, `code`"></textarea>
+                <div class="note-preview" id="notePreview"></div>
+                <div class="note-tags-row">
+                  <input type="text" id="noteTagInput" class="tag-input" placeholder="Add tag, press Enter">
+                  <div class="note-tags-list" id="noteTagsList"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+        JOB BOARD VIEW
+      ====================================================== -->
+      <section class="view" id="view-jobs" data-view="jobs">
+        <div class="view-inner">
+          <h1 class="view-title">Job Board</h1>
+          <div class="jobs-controls">
+            <div class="search-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input type="text" id="jobSearch" placeholder="Search jobs, companies, skills…">
+            </div>
+            <select class="filter-select" id="jobTypeFilter">
+              <option value="">All Types</option>
+              <option value="fulltime">Full-time</option>
+              <option value="internship">Internship</option>
+              <option value="remote">Remote</option>
+              <option value="contract">Contract</option>
+            </select>
+            <select class="filter-select" id="jobDomainFilter">
+              <option value="">All Domains</option>
+              <option value="frontend">Frontend</option>
+              <option value="backend">Backend</option>
+              <option value="fullstack">Full Stack</option>
+              <option value="devops">DevOps</option>
+              <option value="ml">ML / AI</option>
+            </select>
+          </div>
+          <div class="jobs-layout">
+            <div class="jobs-list" id="jobsList"></div>
+            <div class="job-detail-panel" id="jobDetailPanel">
+              <div class="job-detail-empty">Select a job to view details.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+        RESUME ANALYZER VIEW
+      ====================================================== -->
+      <section class="view" id="view-resume" data-view="resume">
+        <div class="view-inner">
+          <h1 class="view-title">Resume Analyzer</h1>
+          <p class="view-sub">Simulated ATS analysis — paste your resume text for instant feedback.</p>
+          <div class="resume-layout">
+            <div class="resume-input-panel">
+              <label class="resume-input-label">Paste resume text</label>
+              <textarea id="resumeInput" class="resume-textarea" placeholder="Paste your full resume content here for analysis…" rows="20"></textarea>
+              <div class="resume-target-row">
+                <select class="filter-select" id="resumeRoleSelect">
+                  <option value="sde">Software Engineer</option>
+                  <option value="frontend">Frontend Developer</option>
+                  <option value="backend">Backend Developer</option>
+                  <option value="fullstack">Full Stack Developer</option>
+                  <option value="devops">DevOps Engineer</option>
+                  <option value="ml">ML Engineer</option>
+                </select>
+                <button class="btn btn--primary" id="analyzeResumeBtn">Analyse Resume</button>
+              </div>
+            </div>
+            <div class="resume-result-panel" id="resumeResultPanel">
+              <div class="resume-result-empty">Paste your resume and click Analyse.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+        ANALYTICS VIEW
+      ====================================================== -->
+      <section class="view" id="view-analytics" data-view="analytics">
+        <div class="view-inner">
+          <h1 class="view-title">Analytics</h1>
+          <div class="analytics-grid" id="analyticsGrid">
+            <div class="analytics-panel">
+              <h3 class="analytics-panel-title">Problems by Difficulty</h3>
+              <div class="chart-wrap"><canvas id="chartDifficulty" width="300" height="220"></canvas></div>
+            </div>
+            <div class="analytics-panel">
+              <h3 class="analytics-panel-title">Problems by Category</h3>
+              <div class="chart-wrap"><canvas id="chartCategory" width="300" height="220"></canvas></div>
+            </div>
+            <div class="analytics-panel analytics-panel--wide">
+              <h3 class="analytics-panel-title">Submission Activity (last 14 days)</h3>
+              <div class="chart-wrap"><canvas id="chartActivity" width="600" height="200"></canvas></div>
+            </div>
+            <div class="analytics-panel">
+              <h3 class="analytics-panel-title">Skill Radar</h3>
+              <div class="chart-wrap"><canvas id="chartRadar" width="300" height="280"></canvas></div>
+            </div>
+            <div class="analytics-panel">
+              <h3 class="analytics-panel-title">Contest Performance</h3>
+              <div class="chart-wrap"><canvas id="chartContest" width="300" height="220"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+        PROFILE VIEW
+      ====================================================== -->
+      <section class="view" id="view-profile" data-view="profile">
+        <div class="view-inner">
+          <h1 class="view-title">Profile</h1>
+          <div class="profile-layout">
+            <div class="profile-card-panel">
+              <div class="profile-card">
+                <div class="profile-avatar-wrap">
+                  <div class="profile-avatar" id="profileAvatarBig">A</div>
+                  <label class="profile-avatar-change" for="profilePhotoInput" title="Change photo">📷</label>
+                  <input type="file" id="profilePhotoInput" accept="image/*" hidden>
+                </div>
+                <div class="profile-name-edit">
+                  <input type="text" class="profile-name-input" id="profileNameInput" placeholder="Your name">
+                </div>
+                <div class="profile-role-badge" id="profileRoleBadge">Candidate</div>
+                <div class="profile-level-block">
+                  <div class="plb-level" id="plbLevel">Level 1</div>
+                  <div class="plb-xp-bar"><div class="plb-xp-fill" id="plbXpFill" style="width:0%"></div></div>
+                  <div class="plb-xp-text" id="plbXpText">0 / 500 XP</div>
+                </div>
+                <div class="profile-stats-mini">
+                  <div class="psm-item"><div class="psm-val" id="psmSolved">0</div><div class="psm-lbl">Solved</div></div>
+                  <div class="psm-item"><div class="psm-val" id="psmStreak">0</div><div class="psm-lbl">Streak</div></div>
+                  <div class="psm-item"><div class="psm-val" id="psmContest">0</div><div class="psm-lbl">Contests</div></div>
+                  <div class="psm-item"><div class="psm-val" id="psmBadges">0</div><div class="psm-lbl">Badges</div></div>
+                </div>
+              </div>
+              <div class="badges-panel">
+                <h3 class="badges-title">Achievements & Badges</h3>
+                <div class="badges-grid" id="badgesGrid"></div>
+              </div>
+            </div>
+            <div class="profile-form-panel">
+              <form id="profileForm" class="profile-form" novalidate>
+                <div class="form-section-title">Personal Info</div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="pfName">Full Name</label>
+                    <input type="text" id="pfName" placeholder="Aanya Sharma">
+                  </div>
+                  <div class="form-field">
+                    <label for="pfUsername">Username</label>
+                    <input type="text" id="pfUsername" placeholder="aanya_dev">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="pfCollege">College / University</label>
+                    <input type="text" id="pfCollege" placeholder="NIT Patna">
+                  </div>
+                  <div class="form-field">
+                    <label for="pfGrad">Graduation Year</label>
+                    <input type="text" id="pfGrad" placeholder="2026">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="pfLinkedIn">LinkedIn URL</label>
+                    <input type="url" id="pfLinkedIn" placeholder="https://linkedin.com/in/…">
+                  </div>
+                  <div class="form-field">
+                    <label for="pfGithub">GitHub URL</label>
+                    <input type="url" id="pfGithub" placeholder="https://github.com/…">
+                  </div>
+                </div>
+                <div class="form-section-title" style="margin-top:24px">Skills</div>
+                <div class="skills-tag-wrap" id="skillsTagWrap"></div>
+                <input type="text" id="skillTagInput" class="tag-input" placeholder="Add skill, press Enter (e.g. React, Python, SQL…)">
+                <div class="form-actions">
+                  <span class="save-indicator" id="profileSaveIndicator">Saved</span>
+                  <button type="submit" class="btn btn--primary">Save profile</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+        SETTINGS VIEW
+      ====================================================== -->
+      <section class="view" id="view-settings" data-view="settings">
+        <div class="view-inner">
+          <h1 class="view-title">Settings</h1>
+          <div class="settings-layout">
+            <div class="settings-panel">
+              <div class="settings-section-title">Appearance</div>
+              <div class="setting-row">
+                <div class="setting-row-text"><span class="sr-title">Theme</span><span class="sr-sub">Choose how CodeArena Pro looks</span></div>
+                <div class="theme-pill-group">
+                  <button class="theme-pill" data-theme="light">Light</button>
+                  <button class="theme-pill" data-theme="dark">Dark</button>
+                  <button class="theme-pill" data-theme="auto">Auto</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-row-text"><span class="sr-title">Accent Color</span><span class="sr-sub">Customise platform accent</span></div>
+                <div class="accent-color-group" id="accentColorGroup">
+                  <button class="accent-dot" data-accent="#4F46E5" style="background:#4F46E5" title="Indigo (default)"></button>
+                  <button class="accent-dot" data-accent="#0EA5E9" style="background:#0EA5E9" title="Sky blue"></button>
+                  <button class="accent-dot" data-accent="#10B981" style="background:#10B981" title="Emerald"></button>
+                  <button class="accent-dot" data-accent="#F59E0B" style="background:#F59E0B" title="Amber"></button>
+                  <button class="accent-dot" data-accent="#EF4444" style="background:#EF4444" title="Rose"></button>
+                  <button class="accent-dot" data-accent="#8B5CF6" style="background:#8B5CF6" title="Violet"></button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-row-text"><span class="sr-title">Animations</span><span class="sr-sub">Enable transitions and motion</span></div>
+                <label class="toggle"><input type="checkbox" id="animToggle" checked><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+              </div>
+            </div>
+            <div class="settings-panel">
+              <div class="settings-section-title">Editor Preferences</div>
+              <div class="setting-row">
+                <div class="setting-row-text"><span class="sr-title">Font Size</span><span class="sr-sub">Code editor font size</span></div>
+                <div class="font-size-ctrl">
+                  <button class="icon-btn icon-btn--sm" id="fontSizeDec">−</button>
+                  <span id="fontSizeVal">14px</span>
+                  <button class="icon-btn icon-btn--sm" id="fontSizeInc">+</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-row-text"><span class="sr-title">Tab Size</span></div>
+                <select class="filter-select filter-select--sm" id="tabSizeSelect">
+                  <option value="2">2 spaces</option>
+                  <option value="4" selected>4 spaces</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <div class="setting-row-text"><span class="sr-title">Auto-save code</span></div>
+                <label class="toggle"><input type="checkbox" id="autosaveToggle" checked><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+              </div>
+            </div>
+            <div class="settings-panel">
+              <div class="settings-section-title">Notifications</div>
+              <div class="setting-row">
+                <div class="setting-row-text"><span class="sr-title">Contest Alerts</span></div>
+                <label class="toggle"><input type="checkbox" id="notifContest" checked><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-row-text"><span class="sr-title">Daily Reminders</span></div>
+                <label class="toggle"><input type="checkbox" id="notifDaily" checked><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-row-text"><span class="sr-title">Achievement Alerts</span></div>
+                <label class="toggle"><input type="checkbox" id="notifAchieve" checked><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+              </div>
+            </div>
+            <div class="settings-panel">
+              <div class="settings-section-title">Data Management</div>
+              <p class="settings-desc">All your data is stored locally in this browser. Export a backup regularly.</p>
+              <div class="settings-btn-row">
+                <button class="btn btn--outline" id="exportBtn">Export data (.json)</button>
+                <label class="btn btn--outline" for="importInput">Import data</label>
+                <input type="file" id="importInput" accept="application/json" hidden>
+                <button class="btn btn--danger-outline" id="resetBtn">Reset all data</button>
+              </div>
+              <div class="storage-info" id="storageInfo"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main><!-- /view-wrap -->
+  </div><!-- /main-wrap -->
+</div><!-- /app-wrap -->
+
+<!-- ============================================================
+  GLOBAL SEARCH OVERLAY
+============================================================ -->
+<div class="global-search-overlay" id="globalSearchOverlay">
+  <div class="global-search-box">
+    <div class="gs-input-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="text" id="gsInput" placeholder="Search everything…" autocomplete="off">
+      <button class="link-btn" id="gsClose">Close</button>
+    </div>
+    <div class="gs-results" id="gsResults"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+  TOAST CONTAINER
+============================================================ -->
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<!-- ============================================================
+  CONFIRM MODAL
+============================================================ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3 class="modal-title" id="modalTitle">Confirm action</h3>
+    <p class="modal-body" id="modalBody"></p>
+    <div class="modal-actions">
+      <button class="btn btn--outline" id="modalCancel">Cancel</button>
+      <button class="btn btn--primary" id="modalConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+  ACHIEVEMENT POPUP
+============================================================ -->
+<div class="achievement-popup" id="achievementPopup">
+  <div class="achievement-popup-icon" id="achIcon">🏆</div>
+  <div class="achievement-popup-text">
+    <div class="ach-title" id="achTitle">Achievement Unlocked!</div>
+    <div class="ach-name" id="achName"></div>
+  </div>
+</div>
+
+<script src="code.js"></script>
+</body>
+</html>
